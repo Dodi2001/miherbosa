@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perdóname, mi herbosa 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient floating hearts background -->
+  <div class="ambient-bg" id="ambient-bg" aria-hidden="true"></div>
+  <!-- Confetti canvas for final celebration -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Scrapbook Container -->
+  <main class="page-wrapper">
+
+    <!-- ================= HERO / CARTA DE PERDÓN ================= -->
+    <section class="card hero-card reveal" id="sec-hero">
+      <!-- Decorative PNG stickers -->
+      <img
+        src="assets/decoraciones/flores-lazo.png"
+        alt="Decoración de flores y lazo"
+        class="sticker sticker-top-left"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="assets/decoraciones/carta-corazon.png"
+        alt="Decoración de carta de amor"
+        class="sticker sticker-top-right"
+        onerror="this.style.display='none'"
+      />
+
+      <div class="hero-badge">Para la persona más especial de mi vida ✨</div>
+
+      <h1 class="hero-title">
+        Perdóname, <span id="gf-name">mi herbosa</span>
+      </h1>
+
+      <div class="hero-body">
+        <div class="hero-sticker-wrap">
+          <div class="bear-couple hero-couple">
+            <div class="bear-badge">
+              <img
+                src="assets/decoraciones/oso-yo.png"
+                alt="Osito que me representa a mí"
+                class="couple-bear bear-yo"
+              />
+              <span class="bear-label">Tu gordo</span>
+            </div>
+            <span class="couple-heart" aria-hidden="true">❤️</span>
+            <div class="bear-badge">
+              <img
+                src="assets/decoraciones/oso-ella.png"
+                alt="Osita blanca que representa a mi herbosa"
+                class="couple-bear bear-ella"
+              />
+              <span class="bear-label">Mi herbosa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="letter-box">
+          <p class="letter-greeting">Mi vida,</p>
+          <p>
+            Hice esta pequeña página porque sé que te hice sentir mal y no quiero
+            dejarlo pasar como si nada. Tú mereces que te escuche, que entienda qué
+            te dolió y que haga las cosas mejor por nosotros.
+          </p>
+          <p>
+            Antes de pedirte perdón, quiero saber exactamente qué hice mal para
+            aprender de ello y cuidar tu corazón como se merece. 💕
+          </p>
+          <p class="letter-sign">Con todo mi cariño, <span id="my-name">tu gordo</span> 💌</p>
+        </div>
+      </div>
+
+      <a href="#sec-recuerdos" class="btn btn-primary btn-scroll">
+        Leer nuestra cartita ↓
+      </a>
+    </section>
+
+    <!-- ================= GALERÍA POLAROID (FOTOS JPG) ================= -->
+    <section class="card gallery-card reveal" id="sec-recuerdos">
+      <div class="section-header">
+        <span class="section-tag">Nosotros dos 📸</span>
+        <h2>Porque contigo todo es más bonito</h2>
+        <p class="section-subtitle">
+          Tú y yo, mi equipo favorito en el mundo.
+        </p>
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        <!-- Polaroids rendered via script.js from CONFIG.photos -->
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN: DIME QUÉ HICE MAL ================= -->
+    <section class="card feelings-card reveal" id="sec-sentimientos">
+      <img
+        src="assets/decoraciones/oso-ella.png"
+        alt="Osita blanca de mi herbosa"
+        class="sticker sticker-corner-br"
+        onerror="this.style.display='none'"
+      />
+
+      <div class="section-header">
+        <span class="section-tag">Te escucho de verdad 🤍</span>
+        <h2>Dime qué hice mal y por qué te hice sentir así</h2>
+        <p class="section-subtitle">
+          Desahógate conmigo, sin filtros. Prometo leer cada palabra con amor y sin excusas.
+        </p>
+      </div>
+
+      <!-- Quick selectable tags -->
+      <div class="reason-block">
+        <label class="field-label">¿Qué fue lo que pasó? (puedes elegir varios)</label>
+        <div class="chips-group" id="reason-chips">
+          <button type="button" class="chip" data-reason="Dije algo que te lastimó">Dije algo que te lastimó 💔</button>
+          <button type="button" class="chip" data-reason="No te presté suficiente atención">No te presté suficiente atención 🥺</button>
+          <button type="button" class="chip" data-reason="No te escuché como merecías">No te escuché bien 👂</button>
+          <button type="button" class="chip" data-reason="Tardé en responder o estuve distante">Estuve distante o tardé en responder 📱</button>
+          <button type="button" class="chip" data-reason="Fui terco u orgulloso">Fui terco u orgulloso 🙈</button>
+          <button type="button" class="chip" data-reason="Me faltó un detalle contigo">Me faltó ser más detallista 🌷</button>
+        </div>
+      </div>
+
+      <!-- Mood / hurt meter -->
+      <div class="mood-block">
+        <div class="mood-header">
+          <label for="mood-slider" class="field-label">¿Qué tan molesta o triste te sentiste?</label>
+          <span class="mood-pill" id="mood-display">🥺 Un poquito triste (5 de 10)</span>
+        </div>
+        <input
+          type="range"
+          id="mood-slider"
+          min="1"
+          max="10"
+          value="5"
+          class="mood-slider"
+        />
+        <div class="mood-scale">
+          <span>Un poquito</span>
+          <span>Bastante</span>
+          <span>Muchísimo</span>
+        </div>
+      </div>
+
+      <!-- Open notebook textarea -->
+      <div class="note-block">
+        <label for="wrong-text" class="field-label">
+          Cuéntame con tus palabras qué hice mal:
+        </label>
+        <textarea
+          id="wrong-text"
+          rows="5"
+          placeholder="Escríbeme aquí todo lo que te hizo sentir mal... quiero entenderte de verdad y no volver a cometer el mismo error 💕"
+        ></textarea>
+        <p class="form-hint" id="form-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-primary" id="btn-save-feelings">
+          Listo, ya te lo conté 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN: ¿ME PERDONAS? ================= -->
+    <section class="card forgive-card reveal" id="sec-perdon">
+      <img
+        src="assets/decoraciones/oso-yo.png"
+        alt="Osito pidiendo perdón"
+        class="sticker sticker-perdon-left"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="assets/decoraciones/flores-lazo.png"
+        alt="Decoración floral"
+        class="sticker sticker-perdon-right"
+        onerror="this.style.display='none'"
+      />
+
+      <!-- Stages 1, 2, 3 container -->
+      <div id="forgive-interactive">
+        <div class="section-header">
+          <span class="section-tag" id="forgive-badge">La pregunta más importante 💘</span>
+          <h2 id="forgive-title">Ahora que me escuchaste... ¿me perdonas? 🥺</h2>
+          <p class="section-subtitle" id="forgive-subtitle">
+            Prometo esforzarme cada día para hacerte feliz y cuidar tu corazón.
+          </p>
+        </div>
+
+        <!-- Cute reaction bubble -->
+        <div class="reaction-toast" id="reaction-toast" aria-live="polite">
+          Elige con el corazón... 💕
+        </div>
+
+        <!-- Playground where the "No" button escapes -->
+        <div class="forgive-arena" id="forgive-arena">
+          <button type="button" class="btn btn-yes" id="btn-yes">
+            Sí, te perdono 💖
+          </button>
+          <button type="button" class="btn btn-no" id="btn-no">
+            No 😤
+          </button>
+        </div>
+
+        <p class="stage-hint" id="stage-hint"></p>
+      </div>
+
+      <!-- Stage 4: Celebration finale -->
+      <div id="forgive-celebration" class="celebration hidden">
+        <div class="bear-couple celebration-couple">
+          <img
+            src="assets/decoraciones/oso-yo.png"
+            alt="Yo feliz"
+            class="couple-bear bear-yo"
+          />
+          <span class="couple-heart big-heart" aria-hidden="true">💖</span>
+          <img
+            src="assets/decoraciones/oso-ella.png"
+            alt="Mi herbosa"
+            class="couple-bear bear-ella"
+          />
+        </div>
+        <span class="section-tag">¡Oficialmente perdonado! 🎉💖</span>
+        <h2 class="celebration-title">¡Gracias por perdonarme, mi herbosa!</h2>
+        <p class="celebration-text">
+          Sabía que tu corazón bonito no me iba a decir que no. 🥺💖
+          Prometo tomar en serio todo lo que me escribiste, cuidarte mucho
+          y ganarme tu sonrisa todos los días.
+        </p>
+
+        <!-- Summary of what she wrote so he actually gets to read it -->
+        <div class="summary-card" id="summary-card">
+          <h3>💌 Lo que me contaste (para que nunca se me olvide):</h3>
+          <div class="summary-content" id="summary-content"></div>
+          <div class="summary-actions">
+            <button type="button" class="btn btn-whatsapp" id="btn-send-whatsapp">
+              Enviármelo por WhatsApp 💬
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-copy-summary">
+              Copiar mensaje 📋
+            </button>
+          </div>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+        </div>
+
+        <button type="button" class="btn-link" id="btn-replay">
+          Volver a jugar con los botones ↺
+        </button>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      Hecho con muchísimo amor solo para ti 💕
+    </footer>
+  </main>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista previa de foto">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">×</button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="" alt="Foto ampliada" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
